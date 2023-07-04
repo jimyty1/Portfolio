@@ -1,0 +1,69 @@
+.App {
+  background-color: #000000;
+  height: 3000px;
+}
+
+.bounce-in{
+  animation: bounce-in-right 5s ease;
+}
+
+.animated-box-rounded{
+  height: fit-content;
+  width: fit-content;
+  border-radius: 30px;
+  font-family: Bayon;
+  font-size: 30px;
+  padding: 60px 150px;
+  margin-bottom: 10px;
+  margin-top: 10px;
+  right: 0px;
+  position: absolute;
+}
+.animated-box-rounded:hover{
+  animation:bounce-in 2s ease;
+}
+.one{
+  top:0px;
+  background-color: #2634b5;
+}
+.two{
+  top:300px;
+  background-color: #ff1010;
+}
+.three{
+  top: 600px;
+  background-color: #10ff10;
+}
+
+@keyframes bounce-in-right {
+  0% {
+    opacity: 0;
+    transform: translateX(-2000px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(30px);
+  }
+  80% { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% { transform: scale(.9); }
+  100% { transform: scale(1); }
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
