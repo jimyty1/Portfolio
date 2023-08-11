@@ -1,7 +1,9 @@
 import './css/App.css';
-import { default as Menu } from './pages/Menu.js';
 import {Route, Routes} from "react-router-dom"
-
+import { default as Menu } from './pages/Menu.js';
+import { default as About } from './pages/About.js';
+import { default as Contact } from './pages/Contact.js';
+import { default as Projects } from './pages/Projects.js';
 function App() {
   return (
     <Routes>

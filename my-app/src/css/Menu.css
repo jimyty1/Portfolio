@@ -5,9 +5,9 @@
     }
   60% {
         opacity: 1;
-        transform: translateX(30px);
+        transform: translateX(50px);
     }
-  80% { transform: translateX(-10px); }
+  80% { transform: translateX(-30px); }
   100% { transform: translateX(0); }
 }
 @keyframes gelatine {
@@ -16,6 +16,11 @@
   50% { transform: scale(1.1, 0.9); }
   75% { transform: scale(0.95, 1.05); }
 }
+
+a{
+    text-decoration: none;
+}
+
 .menu-box{
     background: black;
     width: 100vw;
@@ -25,26 +30,25 @@
     width: fit-content;
     height: fit-content;
     position: absolute;
-    right: 1%;
+    right: 3%;
     bottom: 0px;
 }
 .text-box{
     height: fit-content;
     width: fit-content;
+    text-decoration: none;
 }
 .text-box:hover{
-    animation: gelatine 2s ease;
+    animation: gelatine 2s ease infinite;
 }
 .d{
-    margin-top: -40px;
+    margin-top: -100px;
 }
-
 .menu-text {
-    text-decoration: none;
     color: white;
     font-family: 'Bayon', serif;
     font-weight: bold;
-    font-size: 80px;
+    font-size: 180px;
     animation: slide-in-left 2s ease;
 }
 .b{
@@ -52,5 +56,78 @@
 }
 .c{
     animation-delay: 200ms;
+}
+.menu-text:hover{
+    color: #a9a9a9;
+}
+
+.eye-position{
+    position: absolute;
+    top: 4%;
+    left: 8%;
+}
+.eye-outline{
+    background: #7f7f7f;
+    height: 400px;
+    width: 400px;
+    border-radius: 40px;
+    position: absolute;
+    top: 25%;
+    left: 20%;
+}
+.eye{
+    background: white;
+    height: 200px;
+    width: 300px;
+    position: absolute;
+    top: 25%;
+    left: 12.5%;
+    border-radius: 100% 100% 100% 100%;
+}
+.pupil-container{
+    height: 150px;
+    width: 100px;
+    position: absolute;
+    top: 20px;
+    left: 102px;
+    border-radius: 100% 100% 100% 100%;
+}
+.pupil{
+    background: black;
+    border-radius: 100%;
+    height: 66.6px;
+    width: 66.6px;
+    position: relative;
+    top: -10px;
+    left:15%;
+}
+.pupil:before {
+    content: "";
+    position: absolute;
+    background-color: #ffffff;
+    height: 14.6px;
+    width: 10.4px;
+    border-radius: 100%;
+    top: 13px;
+    left: 13px;
+    transform: rotate(45deg);
+}
+.desc-position{
+    position: absolute;
+    top: 56%;
+    left: 8%;
+}
+.desc-title{
+    text-decoration: underline;
+    font-family: 'Bayon';
+    font-size: 50px;
+    color:white;
+    width: 400px;
+}
+.desc-text{
+    font-family: 'Bayon';
+    font-size: 18px;
+    color:white;
+    width: 400px;
 }
 
