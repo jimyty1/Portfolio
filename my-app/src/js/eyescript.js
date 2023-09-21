@@ -46,3 +46,4 @@ function spin(){
 }
 
 body.onload = spin;
+body.onclick = spin;

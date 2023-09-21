@@ -22,7 +22,6 @@ a{
 }
 
 .menu-box{
-    background: black;
     width: 100vw;
     height: 100vh;
 }
@@ -45,7 +44,7 @@ a{
     margin-top: -100px;
 }
 .menu-text {
-    color: white;
+    color: #e5e1e1;
     font-family: 'Bayon', serif;
     font-weight: bold;
     font-size: 180px;
@@ -76,7 +75,7 @@ a{
     left: 20%;
 }
 .eye{
-    background: white;
+    background: #e5e1e1;
     height: 200px;
     width: 300px;
     position: absolute;
@@ -93,7 +92,7 @@ a{
     border-radius: 100% 100% 100% 100%;
 }
 .pupil{
-    background: black;
+    background: #141010;
     border-radius: 100%;
     height: 66.6px;
     width: 66.6px;
@@ -104,7 +103,7 @@ a{
 .pupil:before {
     content: "";
     position: absolute;
-    background-color: #ffffff;
+    background-color: #e5e1e1;
     height: 14.6px;
     width: 10.4px;
     border-radius: 100%;
@@ -114,14 +113,14 @@ a{
 }
 .desc-position{
     position: absolute;
-    top: 56%;
-    left: 8%;
+    top: 55%;
+    left: 14%;
 }
 .desc-title{
     text-decoration: underline;
     font-family: 'Bayon';
     font-size: 50px;
-    color:white;
+    color:#e5e1e1;
     width: 400px;
 }
 .desc-text{

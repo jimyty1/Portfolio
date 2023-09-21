@@ -15,7 +15,7 @@ function Menu() {
             </div>
           </div>
         </Link>
-        
+
         <Link to = "/contact">
           <div className="text-box d">
             <div className="menu-text b">
@@ -23,7 +23,7 @@ function Menu() {
             </div>
           </div>
         </Link>
-        
+
         <Link to = "/projects">
           <div className="text-box d">
             <div className="menu-text c">
@@ -35,12 +35,12 @@ function Menu() {
 
       <div className="eye-position">
         <div className="eye-outline">
-            <div className="eye">
-              <div className="pupil-container">
-                <div className="pupil">
-                </div>
+          <div className="eye">
+            <div className="pupil-container">
+              <div className="pupil">
               </div>
             </div>
+          </div>
         </div>
       </div>
 
@@ -48,7 +48,8 @@ function Menu() {
         <div className="desc-title">
           Hi, Iam Juan!
           <div className="desc-text">
-            
+
+
           </div>
         </div>
       </div>
