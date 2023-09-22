@@ -1,0 +1,50 @@
+/* to put it into code copy this
+<div className="border">
+        <div className="border-bottom">
+        </div>
+        <div className="border-top">
+        </div>
+        <div className="border-right">
+        </div>
+        <div className="border-left">
+        </div>
+      </div>
+*/
+
+.border{
+  position: absolute;
+  height: 100%;
+  width: 100%;
+}
+.border-top{
+  position: absolute;
+  width: 95vw;
+  height: 10%;
+  left:0;
+  top: 0;
+  background: #FFDD6E;
+}
+.border-left{
+  position: absolute;
+  height: 90vh;
+  width: 8%;
+  bottom: 0;
+  left: 0;
+  background: #FF342A;
+}
+.border-right{
+  position: absolute;
+  height: 90vh;
+  width: 8%;
+  top:0;
+  right: 0;
+  background: #68EC89;
+}
+.border-bottom{
+  position: absolute;
+  width: 95vw;
+  height: 10%;
+  right:0;
+  bottom:0;
+  background: #86ABF0;
+}

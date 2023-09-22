@@ -1,6 +1,8 @@
 import '../css/Menu.css';
+import '../css/eye.css';
 import '../js/eyescript.js';
 import '../fonts/Bayon-Regular.ttf';
+import '../fonts/AvenirLTStd-Black.otf';
 import '../fonts/Amelaryas.otf';
 import { Link } from 'react-router-dom';
 
@@ -11,7 +13,7 @@ function Menu() {
         <Link to = "/about">
           <div className="text-box">
             <div className="menu-text a">
-              About
+              ABOUT
             </div>
           </div>
         </Link>
@@ -19,7 +21,7 @@ function Menu() {
         <Link to = "/contact">
           <div className="text-box d">
             <div className="menu-text b">
-              Contact
+              CONTACT
             </div>
           </div>
         </Link>
@@ -27,31 +29,10 @@ function Menu() {
         <Link to = "/projects">
           <div className="text-box d">
             <div className="menu-text c">
-              Projects
+              PROJECTS
             </div>
           </div>
         </Link>
-      </div>
-
-      <div className="eye-position">
-        <div className="eye-outline">
-          <div className="eye">
-            <div className="pupil-container">
-              <div className="pupil">
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="desc-position">
-        <div className="desc-title">
-          Hi, Iam Juan!
-          <div className="desc-text">
-
-
-          </div>
-        </div>
       </div>
     </div>
   );

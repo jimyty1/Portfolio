@@ -8,6 +8,7 @@ function App() {
   return (
     <Routes>
       <Route path = "/" element = {<Menu />} />
+      <Route path = "/contact" element = {<Contact />} />
     </Routes>
   );
 }

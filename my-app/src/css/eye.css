@@ -1,0 +1,63 @@
+/* to insert into code write this
+<div className="eye-position">
+        <div className="eye-outline">
+          <div className="eye">
+            <div className="pupil-container">
+              <div className="pupil">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+*/
+.eye-position{
+  position: absolute;
+  top: 4%;
+  left: 8%;
+}
+.eye-outline{
+  background: #7f7f7f;
+  height: 400px;
+  width: 400px;
+  border-radius: 40px;
+  position: absolute;
+  top: 25%;
+  left: 20%;
+}
+.eye{
+  background: #e5e1e1;
+  height: 200px;
+  width: 300px;
+  position: absolute;
+  top: 25%;
+  left: 12.5%;
+  border-radius: 100% 100% 100% 100%;
+}
+.pupil-container{
+  height: 150px;
+  width: 100px;
+  position: absolute;
+  top: 20px;
+  left: 102px;
+  border-radius: 100% 100% 100% 100%;
+}
+.pupil{
+  background: #141010;
+  border-radius: 100%;
+  height: 66.6px;
+  width: 66.6px;
+  position: relative;
+  top: -10px;
+  left:15%;
+}
+.pupil:before {
+  content: "";
+  position: absolute;
+  background-color: #e5e1e1;
+  height: 14.6px;
+  width: 10.4px;
+  border-radius: 100%;
+  top: 13px;
+  left: 13px;
+  transform: rotate(45deg);
+}
