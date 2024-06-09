@@ -7,9 +7,11 @@ import { Link } from 'react-router-dom';
 function Contact() {
   return(
     <div className="contact-container">
-      <div className="cylinder">
-        <div className="cylinder-outline">
-        </div>
+      <div className="cylinder a">
+
+      </div>
+      <div className="cylinder c">
+
       </div>
     </div>
 );

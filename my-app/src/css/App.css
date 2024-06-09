@@ -8,6 +8,8 @@ body{
   background-size: 2.9em 2.9em;
   height: 100vh;
   width: 100vh;
+  font-family: Bayon, serif;
+  font-size: 25px;
 }
 
 .App-logo {
