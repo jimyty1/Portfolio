@@ -1,0 +1,13 @@
+create table calendar_events (
+    event_id serial primary key unique,
+    date date,
+    description varchar(255),
+    user_id int ,
+    foreign key (user_id) references users(user_id)
+);
+create table Users (
+    user_id int primary key unique,
+    name varchar(255),
+    created_date date,
+    password varchar(255)
+);
