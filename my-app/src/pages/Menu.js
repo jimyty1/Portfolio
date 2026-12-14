@@ -6,32 +6,34 @@ import '../fonts/AvenirLTStd-Black.otf';
 import '../fonts/Amelaryas.otf';
 import { Link } from 'react-router-dom';
 
-function Menu() {
+function Menu({ fillColor }) {
   return (
     <div className="menu-box">
+      <button
+        className="eye-position"
+        type="button"
+        aria-label={`Change grid fill color. Current color ${fillColor}`}
+        title="Click to change grid fill color"
+      >
+        <div className="eye-outline" style={{ backgroundColor: fillColor }}>
+          <div className="eye">
+            <div className="pupil-container">
+              <div className="pupil" />
+            </div>
+          </div>
+        </div>
+      </button>
       <div className="menu-position">
-        <Link to = "/about">
-          <div className="text-box">
-            <div className="menu-text a">
-              ABOUT
-            </div>
-          </div>
+        <Link className="text-box menu-text menu-item-about" to="/about">
+          ABOUT
         </Link>
 
-        <Link to = "/contact">
-          <div className="text-box d">
-            <div className="menu-text b">
-              CONTACT
-            </div>
-          </div>
+        <Link className="text-box menu-text menu-item-contact" to="/contact">
+          CONTACT
         </Link>
 
-        <Link to = "/projects">
-          <div className="text-box d">
-            <div className="menu-text c">
-              PROJECTS
-            </div>
-          </div>
+        <Link className="text-box menu-text menu-item-projects" to="/projects">
+          PROJECTS
         </Link>
       </div>
     </div>
