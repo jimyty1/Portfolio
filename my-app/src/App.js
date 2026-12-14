@@ -72,7 +72,22 @@ function App() {
   }, []);
 
   function toggleGridCell(event) {
-    if (event.target.closest('.eye-position')) {
+    const eyeButton = event.target.closest('.eye-position');
+    if (eyeButton) {
+      const whitePart = eyeButton.querySelector('.eye');
+      if (whitePart && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        whitePart.getAnimations().forEach((animation) => animation.cancel());
+        whitePart.animate(
+          [
+            { transform: 'scaleY(1)' },
+            { transform: 'scaleY(0.18)', offset: 0.4 },
+            { transform: 'scaleY(1.08)', offset: 0.72 },
+            { transform: 'scaleY(1)' },
+          ],
+          { duration: 420, easing: 'ease-in-out' }
+        );
+      }
+
       setFillColorIndex((currentIndex) => (currentIndex + 1) % GRID_COLORS.length);
       return;
     }
