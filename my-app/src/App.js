@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import './css/App.css';
 import {Route, Routes} from "react-router-dom"
 import { default as Menu } from './pages/Menu.js';
@@ -6,6 +6,8 @@ import { default as About } from './pages/About.js';
 import { default as Contact } from './pages/Contact.js';
 import { default as Projects } from './pages/Projects.js';
 import { default as Calendar } from './pages/Calendar.js';
+
+const CharacterDemo = lazy(() => import('./pages/CharacterDemo.js'));
 
 const GRID_COLORS = ['#7f7f7f', '#728da2', '#8f7ea8', '#788f78', '#aa7882', '#c18a61'];
 
@@ -86,7 +88,7 @@ function App() {
   function toggleGridCell(event) {
     if (event.target.closest('.eye-position')) return;
 
-    if (event.target.closest('a, button, input, select, textarea')) {
+    if (event.target.closest('a, button, canvas, input, select, textarea')) {
       return;
     }
 
@@ -139,9 +141,17 @@ function App() {
               />
             }
           />
-          <Route path = "/contact" element = {<Contact />} />
+          <Route path="/contact" element={<Contact fillColor={fillColor} onCycleFillColor={cycleFillColor} />} />
           <Route path="/about" element={<About fillColor={fillColor} onCycleFillColor={cycleFillColor} />} />
           <Route path="/projects" element={<Projects fillColor={fillColor} onCycleFillColor={cycleFillColor} />} />
+          <Route
+            path="/projects/character-recognition"
+            element={
+              <Suspense fallback={<main className="content-page">Loading demo…</main>}>
+                <CharacterDemo fillColor={fillColor} onCycleFillColor={cycleFillColor} />
+              </Suspense>
+            }
+          />
           <Route path = "/calendar" element = {<Calendar />} />
         </Routes>
       </div>

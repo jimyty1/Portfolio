@@ -44,3 +44,33 @@ test('shows project links on the Projects page', () => {
   expect(screen.getAllByRole('article')).toHaveLength(6);
   expect(screen.getByRole('button', { name: /change grid fill color/i })).toBeInTheDocument();
 });
+
+test('shows the three most recently pushed distinct repositories on Contact', async () => {
+  const originalFetch = global.fetch;
+  global.fetch = jest.fn().mockResolvedValue({
+    ok: true,
+    json: async () => [
+      { type: 'PushEvent', repo: { name: 'jimyty1/first' } },
+      { type: 'PushEvent', repo: { name: 'jimyty1/first' } },
+      { type: 'PushEvent', repo: { name: 'jimyty1/second' } },
+      { type: 'PushEvent', repo: { name: 'jimyty1/third' } },
+      { type: 'PushEvent', repo: { name: 'jimyty1/fourth' } },
+    ],
+  });
+
+  try {
+    render(
+      <MemoryRouter initialEntries={['/contact']}>
+        <App />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByRole('link', { name: /LinkedIn/i })).toHaveAttribute('href', 'https://www.linkedin.com/in/juan-md/');
+    expect(await screen.findByRole('link', { name: /first/i })).toHaveAttribute('href', 'https://github.com/jimyty1/first');
+    expect(screen.getByRole('link', { name: /second/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /third/i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /fourth/i })).not.toBeInTheDocument();
+  } finally {
+    global.fetch = originalFetch;
+  }
+});

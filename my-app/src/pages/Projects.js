@@ -30,6 +30,7 @@ const projects = [
     description: 'A character recognition model trained on handwritten images, paired with a drawing interface for trying predictions on a 128 × 128 canvas.',
     tags: ['Python', 'PyTorch', 'Computer Vision'],
     url: 'https://github.com/jimyty1/NIST-Model',
+    demoUrl: '/projects/character-recognition',
   },
   {
     number: '05',
@@ -73,9 +74,12 @@ function Projects({ fillColor, onCycleFillColor }) {
                 {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
               </ul>
             </div>
-            <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} on GitHub`}>
-              View code <span aria-hidden="true">↗</span>
-            </a>
+            <div className="project-actions">
+              {project.demoUrl && <Link className="project-demo-link" to={project.demoUrl}>Try demo <span aria-hidden="true">→</span></Link>}
+              <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} on GitHub`}>
+                View code <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </article>
         ))}
       </div>
