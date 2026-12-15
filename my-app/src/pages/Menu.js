@@ -6,7 +6,7 @@ import '../fonts/AvenirLTStd-Black.otf';
 import '../fonts/Amelaryas.otf';
 import { Link } from 'react-router-dom';
 
-function Menu({ fillColor }) {
+function Menu({ fillColor, onCycleFillColor }) {
   return (
     <div className="menu-box">
       <button
@@ -14,6 +14,7 @@ function Menu({ fillColor }) {
         type="button"
         aria-label={`Change grid fill color. Current color ${fillColor}`}
         title="Click to change grid fill color"
+        onClick={onCycleFillColor}
       >
         <div className="eye-outline" style={{ backgroundColor: fillColor }}>
           <div className="eye">

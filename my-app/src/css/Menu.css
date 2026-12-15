@@ -11,11 +11,46 @@
   100% { transform: translateX(0); }
 }
 @keyframes menu-color-cycle {
-    0%, 100% { color: #ffd166; }
-    20% { color: #ff9f68; }
-    40% { color: #ef7096; }
-    60% { color: #a78bfa; }
-    80% { color: #63cdda; }
+    0% {
+        background-image: linear-gradient(90deg, #ff9f68 0%, #ff9f68 48%, #ffd166 52%, #ffd166 100%);
+        background-position: 100% 50%;
+    }
+    20% {
+        background-image: linear-gradient(90deg, #ff9f68 0%, #ff9f68 48%, #ffd166 52%, #ffd166 100%);
+        background-position: 0% 50%;
+    }
+    20.01% {
+        background-image: linear-gradient(90deg, #ef7096 0%, #ef7096 48%, #ff9f68 52%, #ff9f68 100%);
+        background-position: 100% 50%;
+    }
+    40% {
+        background-image: linear-gradient(90deg, #ef7096 0%, #ef7096 48%, #ff9f68 52%, #ff9f68 100%);
+        background-position: 0% 50%;
+    }
+    40.01% {
+        background-image: linear-gradient(90deg, #a78bfa 0%, #a78bfa 48%, #ef7096 52%, #ef7096 100%);
+        background-position: 100% 50%;
+    }
+    60% {
+        background-image: linear-gradient(90deg, #a78bfa 0%, #a78bfa 48%, #ef7096 52%, #ef7096 100%);
+        background-position: 0% 50%;
+    }
+    60.01% {
+        background-image: linear-gradient(90deg, #63cdda 0%, #63cdda 48%, #a78bfa 52%, #a78bfa 100%);
+        background-position: 100% 50%;
+    }
+    80% {
+        background-image: linear-gradient(90deg, #63cdda 0%, #63cdda 48%, #a78bfa 52%, #a78bfa 100%);
+        background-position: 0% 50%;
+    }
+    80.01% {
+        background-image: linear-gradient(90deg, #ffd166 0%, #ffd166 48%, #63cdda 52%, #63cdda 100%);
+        background-position: 100% 50%;
+    }
+    100% {
+        background-image: linear-gradient(90deg, #ffd166 0%, #ffd166 48%, #63cdda 52%, #63cdda 100%);
+        background-position: 0% 50%;
+    }
 }
 a{
     display: block;
@@ -50,14 +85,21 @@ a{
 }
 
 .menu-text {
-    color: #ffd166;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
     font-family: 'Bayon', serif;
     font-weight: bold;
-    animation: slide-in-left 2s ease 1 backwards, menu-color-cycle 12s linear infinite paused;
+    animation: slide-in-left 2s ease 1 backwards, menu-color-cycle 30s linear infinite paused;
+    background-color: transparent;
+    background-image: linear-gradient(90deg, #ffd166, #ffd166);
+    background-size: 200% 100%;
+    background-position: 100% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
     font-size: clamp(2.5rem, 8vw, 9rem);
     line-height: 1;
     padding-block: 0;
-    text-shadow: 0 2px 8px #141010;
+    text-shadow: none;
     transform-origin: left center;
     transition: transform 350ms ease, padding-block 350ms ease;
 }

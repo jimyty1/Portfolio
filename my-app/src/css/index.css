@@ -13,6 +13,17 @@ body,
   min-height: 100%;
 }
 
+#root::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  border-right: 0.1em solid #848884;
+  border-bottom: 0.1em solid #848884;
+  pointer-events: none;
+  z-index: 2;
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;

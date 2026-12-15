@@ -14,6 +14,10 @@ function App() {
   const [fillColorIndex, setFillColorIndex] = useState(0);
   const fillColor = GRID_COLORS[fillColorIndex];
 
+  function cycleFillColor() {
+    setFillColorIndex((currentIndex) => (currentIndex + 1) % GRID_COLORS.length);
+  }
+
   useEffect(() => {
     function updateGridSize() {
       const { innerWidth: width, innerHeight: height } = window;
@@ -88,7 +92,6 @@ function App() {
         );
       }
 
-      setFillColorIndex((currentIndex) => (currentIndex + 1) % GRID_COLORS.length);
       return;
     }
 
@@ -138,7 +141,12 @@ function App() {
         <Routes>
           <Route
             path="/"
-            element={<Menu fillColor={fillColor} />}
+            element={
+              <Menu
+                fillColor={fillColor}
+                onCycleFillColor={cycleFillColor}
+              />
+            }
           />
           <Route path = "/contact" element = {<Contact />} />
           <Route path = "/calendar" element = {<Calendar />} />
