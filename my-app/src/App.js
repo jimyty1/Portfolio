@@ -11,12 +11,20 @@ const GRID_COLORS = ['#7f7f7f', '#728da2', '#8f7ea8', '#788f78', '#aa7882', '#c1
 
 function App() {
   const [coloredCells, setColoredCells] = useState({});
-  const [fillColorIndex, setFillColorIndex] = useState(0);
+  const [fillColorIndex, setFillColorIndex] = useState(() => Math.floor(Math.random() * GRID_COLORS.length));
   const fillColor = GRID_COLORS[fillColorIndex];
 
   function cycleFillColor() {
     setFillColorIndex((currentIndex) => (currentIndex + 1) % GRID_COLORS.length);
   }
+
+  useEffect(() => {
+    const favicon = document.querySelector('link[rel="icon"]');
+    if (!favicon) return;
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72"><rect width="72" height="72" rx="36" fill="${fillColor}"/><ellipse cx="36" cy="36" rx="27" ry="18" fill="#e5e1e1"/><circle cx="36" cy="27" r="8" fill="#141010"/><ellipse cx="39" cy="30" rx="3" ry="4" transform="rotate(45 39 30)" fill="#e5e1e1"/></svg>`;
+    favicon.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  }, [fillColor]);
 
   useEffect(() => {
     function updateGridSize() {
@@ -41,11 +49,11 @@ function App() {
           Math.ceil(idealRows),
         ]);
 
-        rowOptions.forEach((rows) => {
-          if (rows < 1) return;
+        for (const rows of rowOptions) {
+          if (rows < 1) continue;
 
           const cellHeight = height / rows;
-          if (cellHeight < minCellSize || cellHeight > maxCellSize) return;
+          if (cellHeight < minCellSize || cellHeight > maxCellSize) continue;
 
           const averageCellSize = (cellWidth + cellHeight) / 2;
           const score =
@@ -57,7 +65,7 @@ function App() {
             bestColumns = columns;
             bestRows = rows;
           }
-        });
+        }
       }
 
       document.documentElement.style.setProperty(
@@ -76,24 +84,7 @@ function App() {
   }, []);
 
   function toggleGridCell(event) {
-    const eyeButton = event.target.closest('.eye-position');
-    if (eyeButton) {
-      const whitePart = eyeButton.querySelector('.eye');
-      if (whitePart && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        whitePart.getAnimations().forEach((animation) => animation.cancel());
-        whitePart.animate(
-          [
-            { transform: 'scaleY(1)' },
-            { transform: 'scaleY(0.18)', offset: 0.4 },
-            { transform: 'scaleY(1.08)', offset: 0.72 },
-            { transform: 'scaleY(1)' },
-          ],
-          { duration: 420, easing: 'ease-in-out' }
-        );
-      }
-
-      return;
-    }
+    if (event.target.closest('.eye-position')) return;
 
     if (event.target.closest('a, button, input, select, textarea')) {
       return;
@@ -149,6 +140,8 @@ function App() {
             }
           />
           <Route path = "/contact" element = {<Contact />} />
+          <Route path="/about" element={<About fillColor={fillColor} onCycleFillColor={cycleFillColor} />} />
+          <Route path="/projects" element={<Projects fillColor={fillColor} onCycleFillColor={cycleFillColor} />} />
           <Route path = "/calendar" element = {<Calendar />} />
         </Routes>
       </div>

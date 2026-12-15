@@ -2,7 +2,6 @@ import '../css/Calendar.css';
 import '../css/cylinder.css';
 import '../fonts/Bayon-Regular.ttf';
 import '../fonts/Amelaryas.otf';
-import { Link } from 'react-router-dom';
 import React, { Component } from 'react';
 import CalendarDays from '../js/CalendarDays';
 import DayWidget from "../js/DayWidget";
