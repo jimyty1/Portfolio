@@ -11,6 +11,7 @@ test('shows the About page from its menu link', () => {
 
   expect(screen.getByRole('heading', { name: /About me/i })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /find me on github/i })).toHaveAttribute('href', 'https://github.com/jimyty1');
+  expect(screen.getByRole('link', { name: /View CV \(PDF\)/i })).toHaveAttribute('href', '/juan-montero-cv.pdf');
   expect(screen.getByRole('button', { name: /change grid fill color/i })).toBeInTheDocument();
 });
 
@@ -66,6 +67,7 @@ test('shows the three most recently pushed distinct repositories on Contact', as
     );
 
     expect(screen.getByRole('link', { name: /LinkedIn/i })).toHaveAttribute('href', 'https://www.linkedin.com/in/juan-md/');
+    expect(screen.getByRole('link', { name: /View CV \(PDF\)/i })).toHaveAttribute('href', '/juan-montero-cv.pdf');
     expect(await screen.findByRole('link', { name: /first/i })).toHaveAttribute('href', 'https://github.com/jimyty1/first');
     expect(screen.getByRole('link', { name: /second/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /third/i })).toBeInTheDocument();

@@ -1,8 +1,13 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import EyeButton from '../components/EyeButton';
 import '../css/Page.css';
 
+const CV_URL = `${(process.env.PUBLIC_URL || '').replace(/\/$/, '')}/juan-montero-cv.pdf`;
+
 function About({ fillColor, onCycleFillColor }) {
+  const [mobileSection, setMobileSection] = useState('story');
+
   return (
     <main className="content-page about-page">
       <EyeButton fillColor={fillColor} onCycleFillColor={onCycleFillColor} className="page-eye" />
@@ -16,15 +21,25 @@ function About({ fillColor, onCycleFillColor }) {
           <h1>About me<span className="heading-dot">.</span></h1>
         </div>
 
-        <div className="about-layout">
+        <div className="about-mobile-switch" aria-label="About sections">
+          <button type="button" aria-pressed={mobileSection === 'story'} onClick={() => setMobileSection('story')}>My story</button>
+          <button type="button" aria-pressed={mobileSection === 'details'} onClick={() => setMobileSection('details')}>Skills &amp; CV</button>
+        </div>
+
+        <div className={`about-layout about-show-${mobileSection}`}>
           <div className="about-intro">
-            <p>I’m Juan Ignacio Montero Donoso, a London-based computer science graduate from Royal Holloway. I build software across full-stack development, machine learning, and data.</p>
-            <p>After a placement in BT’s Networks Division, I now work in NLP at ServiceNow, evaluating AI agent outputs and multilingual data. I like turning complex ideas into interactive tools.</p>
+            <p>I came to the UK as an international student to study computer science at Royal Holloway. During a placement at BT, I discovered how much I enjoy making sense of complex systems. Today I work with multilingual AI at ServiceNow.</p>
+            <p>My curiosity has taken me from building an interactive physics lab to researching natural gas term structures. Outside code, I play saxophone and guitar, and enjoy football aswell as climbing. I like bringing those different ways of thinking to data-driven solutions: asking a question, exploring the evidence, and seeing what I can build from it.</p>
           </div>
           <aside className="about-details" aria-label="What I work with">
             <h2>What I work with</h2>
-            <p>Python · TypeScript · JavaScript · C · React · Node.js · SQL · PyTorch · PostgreSQL</p>
-            <a href="https://github.com/jimyty1" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+            <p><strong>Languages</strong> Python · TypeScript · JavaScript · C · SQL · Dart</p>
+            <p><strong>Web &amp; apps</strong> React · Node.js · Express · Flutter · PostgreSQL</p>
+            <p><strong>AI &amp; data</strong> PyTorch · NLP · LLMs · Tableau</p>
+            <div className="about-links">
+              <a href="https://github.com/jimyty1" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+              <a href={CV_URL} target="_blank" rel="noopener noreferrer">View CV (PDF) <span aria-hidden="true">↗</span></a>
+            </div>
           </aside>
         </div>
       </div>

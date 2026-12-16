@@ -5,6 +5,7 @@ import '../css/Page.css';
 import '../css/Contact.css';
 
 const GITHUB_PROFILE = 'https://github.com/jimyty1';
+const CV_URL = `${(process.env.PUBLIC_URL || '').replace(/\/$/, '')}/juan-montero-cv.pdf`;
 const REPO_NAME = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
 
 function Contact({ fillColor, onCycleFillColor }) {
@@ -103,6 +104,9 @@ function Contact({ fillColor, onCycleFillColor }) {
           </a>
           <a href="https://www.linkedin.com/in/juan-md/" target="_blank" rel="noopener noreferrer">
             LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+          <a href={CV_URL} target="_blank" rel="noopener noreferrer">
+            View CV (PDF) <span aria-hidden="true">↗</span>
           </a>
         </section>
       </div>
