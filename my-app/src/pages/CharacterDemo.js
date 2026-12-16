@@ -192,7 +192,7 @@ function CharacterDemo({ fillColor, onCycleFillColor }) {
             </ol>
           )}
           <p className="demo-note">The model runs on your device. Drawings are not uploaded.</p>
-          <a href="https://github.com/jimyty1/NIST-Model" target="_blank" rel="noopener noreferrer">View the original project <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/jimyty1/NIST-Model" target="_blank" rel="noopener noreferrer">View the original project</a>
         </section>
       </div>
     </main>

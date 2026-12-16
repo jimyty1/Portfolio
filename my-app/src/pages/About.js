@@ -37,8 +37,8 @@ function About({ fillColor, onCycleFillColor }) {
             <p><strong>Web &amp; apps</strong> React · Node.js · Express · Flutter · PostgreSQL</p>
             <p><strong>AI &amp; data</strong> PyTorch · NLP · LLMs · Tableau</p>
             <div className="about-links">
-              <a href="https://github.com/jimyty1" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
-              <a href={CV_URL} target="_blank" rel="noopener noreferrer">View CV (PDF) <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/jimyty1" target="_blank" rel="noopener noreferrer">Find me on GitHub</a>
+              <a href={CV_URL} target="_blank" rel="noopener noreferrer">View CV (PDF)</a>
             </div>
           </aside>
         </div>

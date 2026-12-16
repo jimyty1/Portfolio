@@ -65,11 +65,11 @@ function Contact({ fillColor, onCycleFillColor }) {
           rel="noopener noreferrer"
           tabIndex={hidden ? -1 : undefined}
         >
-          {name.split('/')[1]} <span aria-hidden="true">↗</span>
+          {name.split('/')[1]}
         </a>
       )) : (
         <a className="contact-ticker-item" href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer" tabIndex={hidden ? -1 : undefined}>
-          GitHub <span aria-hidden="true">↗</span>
+          GitHub
         </a>
       )}
     </div>
@@ -100,13 +100,13 @@ function Contact({ fillColor, onCycleFillColor }) {
         <section className="contact-details" aria-label="Contact links">
           <h2>Find me online</h2>
           <a href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
+            GitHub
           </a>
           <a href="https://www.linkedin.com/in/juan-md/" target="_blank" rel="noopener noreferrer">
-            LinkedIn <span aria-hidden="true">↗</span>
+            LinkedIn
           </a>
           <a href={CV_URL} target="_blank" rel="noopener noreferrer">
-            View CV (PDF) <span aria-hidden="true">↗</span>
+            View CV (PDF)
           </a>
         </section>
       </div>

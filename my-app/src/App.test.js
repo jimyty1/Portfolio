@@ -42,7 +42,8 @@ test('shows project links on the Projects page', () => {
   expect(screen.getByRole('heading', { name: /Projects/i })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: 'View PhysLab on GitHub' })).toHaveAttribute('href', 'https://github.com/jimyty1/Final-Year-Project');
   expect(screen.getByRole('link', { name: 'Handwritten Character Recognition' })).toHaveAttribute('href', 'https://github.com/jimyty1/NIST-Model');
-  expect(screen.getAllByRole('article')).toHaveLength(6);
+  expect(screen.getAllByRole('article')).toHaveLength(8);
+  expect(screen.getAllByRole('article')[0]).toHaveTextContent('PhysLab');
   expect(screen.getByRole('button', { name: /change grid fill color/i })).toBeInTheDocument();
 });
 

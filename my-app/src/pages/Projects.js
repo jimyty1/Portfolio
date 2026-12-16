@@ -5,27 +5,13 @@ import '../css/Page.css';
 const projects = [
   {
     number: '01',
-    name: 'Algorithm Visualizer',
-    description: 'An educational project for exploring sorting algorithms through visualisation. The algorithms are written in C, with a TypeScript front end to make their steps easier to follow.',
-    tags: ['C', 'TypeScript', 'Algorithms'],
-    url: 'https://github.com/jimyty1/AlgoVisualizer',
-  },
-  {
-    number: '02',
     name: 'PhysLab',
     description: 'A full-stack educational physics lab for experimenting with gravity, friction, and collisions in interactive simulations. Built as my final-year university project.',
     tags: ['React', 'Node.js', 'PostgreSQL'],
     url: 'https://github.com/jimyty1/Final-Year-Project',
   },
   {
-    number: '03',
-    name: 'LLM Research',
-    description: 'A hands-on exploration of language models, from tokenisation to GPT-2 components and fine-tuning, following Building a Large Language Model (From Scratch).',
-    tags: ['Python', 'PyTorch', 'NLP'],
-    url: 'https://github.com/jimyty1/LLMResearch',
-  },
-  {
-    number: '04',
+    number: '02',
     name: 'Handwritten Character Recognition',
     description: 'A character recognition model trained on handwritten images, paired with a drawing interface for trying predictions on a 128 × 128 canvas.',
     tags: ['Python', 'PyTorch', 'Computer Vision'],
@@ -33,11 +19,26 @@ const projects = [
     demoUrl: '/projects/character-recognition',
   },
   {
+    number: '03',
+    name: 'Aurum',
+    description: 'A commissioned React front-end proof of concept for a fashion brand, with an image-led storefront and routes for shopping, auctions, and editorial content.',
+    tags: ['React', 'Front End', 'Commissioned'],
+    url: 'https://aurum-snowy-seven.vercel.app/',
+    actionLabel: 'View site',
+  },
+  {
+    number: '04',
+    name: 'LLM Research',
+    description: 'A hands-on exploration of language models, from tokenisation to GPT-2 components and fine-tuning, following Building a Large Language Model (From Scratch).',
+    tags: ['Python', 'PyTorch', 'NLP'],
+    url: 'https://github.com/jimyty1/LLMResearch',
+  },
+  {
     number: '05',
-    name: 'Conformal Prediction',
-    description: 'A machine learning notebook experimenting with distance measures and conformal prediction to explore prediction uncertainty.',
-    tags: ['Python', 'Machine Learning', 'Notebooks'],
-    url: 'https://github.com/jimyty1/MachineLearning',
+    name: 'Algorithm Visualizer',
+    description: 'An educational project for exploring sorting algorithms through visualisation. The algorithms are written in C, with a TypeScript front end to make their steps easier to follow.',
+    tags: ['C', 'TypeScript', 'Algorithms'],
+    url: 'https://github.com/jimyty1/AlgoVisualizer',
   },
   {
     number: '06',
@@ -45,6 +46,20 @@ const projects = [
     description: 'Ongoing research into how physical gas market tightness may change price transmission between Henry Hub, TTF, and JKM.',
     tags: ['Energy Markets', 'Research', 'Data Analysis'],
     url: 'https://github.com/jimyty1/natural-gas-term-structure',
+  },
+  {
+    number: '07',
+    name: 'Financial Modelling',
+    description: 'An option pricing notebook comparing Black–Scholes, binomial trees, and Monte Carlo simulations, with plots of simulated price paths.',
+    tags: ['Python', 'Monte Carlo', 'Finance'],
+    url: 'https://github.com/jimyty1/Computational-Finance',
+  },
+  {
+    number: '08',
+    name: 'Conformal Prediction',
+    description: 'A machine learning notebook experimenting with distance measures and conformal prediction to explore prediction uncertainty.',
+    tags: ['Python', 'Machine Learning', 'Notebooks'],
+    url: 'https://github.com/jimyty1/MachineLearning',
   },
 ];
 
@@ -75,9 +90,9 @@ function Projects({ fillColor, onCycleFillColor }) {
               </ul>
             </div>
             <div className="project-actions">
-              {project.demoUrl && <Link className="project-demo-link" to={project.demoUrl}>Try demo <span aria-hidden="true">→</span></Link>}
-              <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} on GitHub`}>
-                View code <span aria-hidden="true">↗</span>
+              {project.demoUrl && <Link className="project-demo-link" to={project.demoUrl}>Try demo</Link>}
+              <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={project.actionLabel ? `View ${project.name} site` : `View ${project.name} on GitHub`}>
+                {project.actionLabel || 'View code'}
               </a>
             </div>
           </article>
@@ -85,7 +100,7 @@ function Projects({ fillColor, onCycleFillColor }) {
       </div>
 
       <a className="more-projects" href="https://github.com/jimyty1?tab=repositories" target="_blank" rel="noopener noreferrer">
-        More on GitHub <span aria-hidden="true">↗</span>
+        More on GitHub
       </a>
     </main>
   );

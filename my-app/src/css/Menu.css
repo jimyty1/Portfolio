@@ -110,6 +110,166 @@ a{
     animation-delay: 200ms;
 }
 
+.demo-widget {
+    position: absolute;
+    top: 50%;
+    right: clamp(1.5rem, 5vw, 5rem);
+    transform: translateY(-50%);
+    box-sizing: border-box;
+    width: clamp(320px, 31vw, 440px);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    color: #f4eee7;
+    font: 0.88rem/1.45 Arial, sans-serif;
+    scrollbar-width: thin;
+}
+
+.demo-widget-heading {
+    margin-bottom: 0.8rem;
+}
+
+.demo-widget-type {
+    display: block;
+    color: var(--slide-accent, #ffd166);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.demo-widget h2,
+.demo-widget h3 {
+    margin: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+}
+
+.demo-widget h2 {
+    max-width: 12em;
+    color: #ffd166;
+    font-size: clamp(1.7rem, 2.65vw, 2.35rem);
+    font-style: italic;
+}
+.demo-widget h2 span { color: #ffd166; }
+.demo-widget h3 { margin-top: 0.12rem; font-size: 1.6rem; }
+.demo-widget p { margin: 0.28rem 0 0; color: #f2dba6; }
+
+.demo-widget-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+}
+
+.demo-widget-track::-webkit-scrollbar { display: none; }
+
+.demo-widget-item {
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    min-width: 0;
+    height: clamp(175px, 16vw, 215px);
+    scroll-snap-align: start;
+}
+
+.demo-widget-item a { color: inherit; }
+.demo-widget-caption { min-height: 5.8rem; margin-top: 0.75rem; }
+.demo-widget-caption-0 { --slide-accent: #ff9f68; }
+.demo-widget-caption-1 { --slide-accent: #ef7096; }
+.demo-widget-caption-2 { --slide-accent: #63cdda; }
+.demo-widget-caption h3 a { color: var(--slide-accent); }
+.demo-widget-caption h3 a:hover,
+.demo-widget-caption h3 a:focus-visible {
+    color: #ffd166;
+    text-decoration: underline;
+    text-underline-offset: 0.12em;
+}
+
+.demo-widget-visual {
+    display: block;
+    box-sizing: border-box;
+    overflow: hidden;
+    height: 100%;
+    border: 1px solid rgba(244, 238, 231, 0.7);
+    background: #f4eee7;
+}
+
+.demo-widget-visual img,
+.demo-widget-visual picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.demo-widget-visual img {
+    object-fit: cover;
+    object-position: center top;
+}
+
+.demo-widget-visual-character { background: #141010; }
+.demo-widget-visual-character img { object-fit: contain; object-position: center; }
+
+.demo-widget-visual:hover,
+.demo-widget-visual:focus-visible { border-color: #ffd166; }
+
+.demo-widget-snaps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+    height: 100%;
+}
+
+.demo-widget-snaps a {
+    overflow: hidden;
+    border: 1px solid rgba(244, 238, 231, 0.7);
+    background: white;
+}
+
+.demo-widget-snaps a:hover,
+.demo-widget-snaps a:focus-visible { border-color: #ffd166; }
+
+.demo-widget-snaps img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.demo-widget-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 0.55rem;
+}
+
+.demo-widget-controls button {
+    width: 2.25rem;
+    height: 0.55rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 0;
+    background: transparent;
+    color: #ffd166;
+    cursor: pointer;
+}
+
+.demo-widget-controls button:nth-child(1) { color: #ff9f68; }
+.demo-widget-controls button:nth-child(2) { color: #ef7096; }
+.demo-widget-controls button:nth-child(3) { color: #63cdda; }
+.demo-widget-controls button[aria-pressed='true'] { background: currentColor; }
+.demo-widget-controls button:hover,
+.demo-widget-controls button:focus-visible { transform: scale(1.12); }
+
+@media (max-width: 760px) {
+    .demo-widget { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-text { animation: none; }
+}
+
 
 .desc-position{
     position: absolute;
